@@ -6,7 +6,9 @@ The only other requirement is the creativity of the developer.
 
 # Coding Suggestions
 
-These are suggested, or sample, routines for use in a *prompter*. These examples are copied from the `mantastic` code:
+To start with this assumes you are semi-familiar with shell script coding.
+
+These are suggested, or sample, routines for use in a *prompter*. Some of these examples are copied from the `mantastic` code:
 
 ## Header
 
@@ -92,3 +94,140 @@ The exports are to define some of the `gum` environment variables and to set the
 
 The last part is something that was discovered when working with some shell commands as a requirement. They may not be required for all projects but it can't hurt (that I've found so far).
 
+## Banner Identification
+
+I like to let the user know about the tool so this banner using `gum style` will do that.
+
+```
+ gum style \
+          --foreground $COLOR --border-foreground $COLOR --border double \
+          --align center --width 50 --margin "1 2" --padding "2 4" \
+          'z/OS Open Tools Man Viewer' $VER
+```
+
+The color uses the variable that was previously set to display a message. The `$VER` variable was set early in the script to document the version/release of the script thus:
+
+```
+#!/bin/sh
+clear
+VER="0.26"
+```
+
+I added the `clear` to the start of the script so that the user starts with a clean screen - that is up to you to decide if you want to do that or not.
+
+The various options for `gum style` that are available are:
+
+```
+  --foreground=""           Foreground Color ($FOREGROUND)
+  --background=""           Background Color ($BACKGROUND)
+  --border="none"           Border Style ($BORDER)
+  --border-background=""    Border Background Color ($BORDER_BACKGROUND)
+  --border-foreground=""    Border Foreground Color ($BORDER_FOREGROUND)
+  --align="left"            Text Alignment ($ALIGN)
+  --height=0                Text height ($HEIGHT)
+  --width=0                 Text width ($WIDTH)
+  --margin="0 0"            Text margin ($MARGIN)
+  --padding="0 0"           Text padding ($PADDING)
+  --bold                    Bold text ($BOLD)
+  --faint                   Faint text ($FAINT)
+  --italic                  Italicize text ($ITALIC)
+  --strikethrough           Strikethrough text ($STRIKETHROUGH)
+  --underline               Underline text ($UNDERLINE)
+```
+
+## Prompting for Options
+
+When there are various command options then the desired option can be prompted for using the `gum choose` command:
+
+```
+SEL=$(gum choose "createparm" "fileinfo" "fsinfo" "help" "query" "configquery" "level" --header "Select DSFS Action:" \
+     --header.foreground="$COLOR")
+```
+
+This will present the user with a selection list of the various options defined in the selection list, delimited with, or without quotes (both `'` and `"` are allowed).
+
+The $SEL variable will have the selection.
+
+The `--header` defines the instructions displayed above the selection list.
+
+The `gum choose` options available are:
+
+```
+      --ordered                   Maintain the order of the selected options
+                                  ($GUM_CHOOSE_ORDERED)
+      --height=10                 Height of the list ($GUM_CHOOSE_HEIGHT)
+      --cursor="> "               Prefix to show on item that corresponds to the
+                                  cursor position ($GUM_CHOOSE_CURSOR)
+      --header=""                 Header value ($GUM_CHOOSE_HEADER)
+      --cursor-prefix="○ "        Prefix to show on the cursor item (hidden if
+                                  limit is 1) ($GUM_CHOOSE_CURSOR_PREFIX)
+      --selected-prefix="◉ "      Prefix to show on selected items (hidden if
+                                  limit is 1) ($GUM_CHOOSE_SELECTED_PREFIX)
+      --unselected-prefix="○ "
+                                  Prefix to show on unselected items (hidden if
+                                  limit is 1) ($GUM_CHOOSE_UNSELECTED_PREFIX)
+      --selected=,...             Options that should start as selected
+                                  ($GUM_CHOOSE_SELECTED)
+      --timeout=0                 Timeout until choose returns selected element
+                                  ($GUM_CCHOOSE_TIMEOUT)
+
+Selection
+  --limit=1          Maximum number of options to pick
+  --no-limit         Pick unlimited number of options (ignores limit)
+  --select-if-one    Select the given option if there is only one
+```
+
+## Prompting for Multiple Selection Options
+
+Sometimes the user is allowed to select more than one option. This is done by adding either `--nolimit` or `--limit #` to the `gum choose` command.
+
+`--nolimit` will allow the user to select one or more of the available options
+`--limit #` where `#` is any number, will allow the user to select from 1 to the limit number of options
+
+If the user just presses the `enter` key without selecting an option, which is done by moving the cursor using the arrow keys and then pressing the space bar, then the $SEL will be blank.
+
+Each selection is separated by a blank.
+
+## Prompting for text input
+
+To request the user enter some text using the `gum input` command.
+
+```
+    LRECL=$(gum input --header "Enter the LRECL for the model:" --header.foreground="11")
+```
+
+In this example the user is prompted to enter a value for LRECL.
+
+The `gum input` options are:
+
+```
+      --placeholder="Type something..."
+                               Placeholder value ($GUM_INPUT_PLACEHOLDER)
+      --prompt="> "            Prompt to display ($GUM_INPUT_PROMPT)
+      --cursor.mode="blink"    Cursor mode ($GUM_INPUT_CURSOR_MODE)
+      --value=""               Initial value (can also be passed via stdin)
+      --char-limit=400         Maximum value length (0 for no limit)
+      --width=40               Input width (0 for terminal width)
+                               ($GUM_INPUT_WIDTH)
+      --password               Mask input characters
+      --header=""              Header value ($GUM_INPUT_HEADER)
+      --timeout=0              Timeout until input aborts ($GUM_INPUT_TIMEOUT)
+```
+
+## Display Data
+
+There are various commands to display data to the user ranging from `less` to `more` to `vi`. Each has a valid use but `gum` provides a viewer that uses the colors and layout that has a better user interface (imho).
+
+`gum pager` will display a file to the user.
+
+The available options are:
+
+```
+      --show-line-numbers    Show line numbers
+      --soft-wrap            Soft wrap lines
+      --timeout=0            Timeout until command exits ($GUM_PAGER_TIMEOUT)
+```
+
+## Summary
+
+There are more capabilities available with `gum` and you can find them at [Gum Syntax](https://github.com/lbdyck/prompters/wiki/Gum-Syntax).
