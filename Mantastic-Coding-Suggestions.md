@@ -6,7 +6,7 @@ The only other requirement is the creativity of the developer.
 
 # Coding Suggestions
 
-These are suggested, or sample, routines for use in a *prompter*:
+These are suggested, or sample, routines for use in a *prompter*. These examples are copied from the `mantastic` code:
 
 ## Header
 
@@ -14,29 +14,56 @@ Every coding file needs a header to document the name of the file, function, syn
 
 ```
 #----------------------------------------------------------------#
-# Name: name                                                     #
+# Name: mantastic                                                #
 #                                                                #
-# Purpose: Describe the function or purpose of the command       #
+# Purpose: Provide the shell user with an easy to use prompt     #
+#          to find and display man pages.                        #
 #                                                                #
-# Syntax:  command parameters                                    #
+# Syntax:  mantastic man-string                                  #
 #                                                                #
-#          parameter-1   explanation/sample                      #
-#          parameter-2   explanation/sample                      #
+#          man-string is either a manpage or string to search    #
+#                     in the man database                        #
+#          -d         will just display the man page             #
+#                     the specific man command                   #
+#          -h, -help  display help information                   #
 #                                                                #
-# Dependencies:  gum                                             #
+# Dependencies:  gum plus less or more                           #
+#                mandb - must be run after any install/upgrade   #
+#                        of shell packages                       #
 #                                                                #
 # Platforms:     Any shell where less or gum are installed       #
 #                                                                #
 # Author/Contributors (or whom to blame for this)                #
-#   names and optional contact info                              #
+#   Lionel B. Dyck (lbdyck@gmail.com)                            #
 #                                                                #
 # Change History (top down):                                     #
+#    2024/02/08 LBD - 0.25 Change to use -d to display man now   #
+#                          Allow mantastic ? for help            #
+#    2024/02/08 LBD - 0.24 Bug fix for passed arguments          #
+#    2024/02/08 LBD - 0.23 Improve help for and and or           #
+#    2024/02/08 LBD - 0.22 Check for no option on call           #
+#                          Fixup test if no filter provided      #
+#    2024/02/07 LBD - 0.21 Check for no filter                   #
+#    2024/02/03 LBD - 0.20 Add -h and -help                      #
+#    2024/02/03 LBD - 0.10 Add option for direct to man          #
+#    2024/02/02 LBD - 0.08 Add exports for _TAG                  #
+#    2024/01/29 LBD - 0.07 Simplify color change for banner      #
+#    2024/01/29 LBD - 0.06 Fix tail on man -k results            #
+#    2024/01/28 LBD - 0.05 Fix prompt color                      #
+#    2024/01/27 LBD - 0.04 Cleanup color and usage               #
+#    2024/01/22 LBD - 0.03 add comment about more                #
+#    2024/01/22 LBD - 0.02 add comments and generalize pager     #
+#    2024/01/08 LBD - 0.00 creation                              #
+#                                                                #
 #----------------------------------------------------------------#
-# Repository: url for the repo                                   #
+# Repository: github.com/lbdyck/prompters                        #
 #----------------------------------------------------------------#
-# Copyright by name year                                         #
+# Copyleft by Lionel B. Dyck 2024                                #
+# Name credit to Igor Todorovski                                 #
 #----------------------------------------------------------------#
 ```
+
+I've had discussions with individuals who prefer the change history to be reversed so the last entry is the most current. I disagree as I prefer to present to the reviewer of the code the most recent first. This is a style decision that is up to each developer.
 
 ## Default Settings
 
