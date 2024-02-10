@@ -234,6 +234,57 @@ The available options are:
       --timeout=0            Timeout until command exits ($GUM_PAGER_TIMEOUT)
 ```
 
+## Collecting Data via a Shell Command
+
+In some cases you will need to collect data using a shell command. If that data collection takes awhile then use the `gum spin` command to let the user know that the command is doing something.
+
+There are a number of `spinners` and this is what I use in the code to easily select the one I want and to allow the installer to change it:
+
+```
+#----------------------------------------------------------------#
+# Define the spinner                                             #
+# line, dot, minidot, jump, pulse, points, globe, moon,          #
+# monkey, meter, hamburger                                       #
+#----------------------------------------------------------------#
+SPIN="line"
+#SPIN="dot"
+#SPIN="minidot"
+#SPIN="jump"
+#SPIN="pulse"
+#SPIN="points"
+#SPIN="globe"
+#SPIN="moon"
+#SPIN="monkey"
+#SPIN="meter"
+#SPIN="hamburger"
+```
+
+For example this collect a list of `zopen` installed packages into a file and spins while it is processing:
+
+```
+gum spin --title "Generating list of all installed packages" -s "$SPIN" \
+  --show-output --spinner.foreground="$COLOR" --title.foreground="$COLOR" \
+  -- zopen query --installed > "$TEMP"
+```
+
+The available options are:
+
+```
+      --show-output           Show or pipe output of command during execution
+                              ($GUM_SPIN_SHOW_OUTPUT)
+  -s, --spinner="dot"         Spinner type ($GUM_SPIN_SPINNER)
+      --title="Loading..."    Text to display to user while spinning
+                              ($GUM_SPIN_TITLE)
+  -a, --align="left"          Alignment of spinner with regard to the title
+                              ($GUM_SPIN_ALIGN)
+      --timeout=0             Timeout until spin command aborts
+                              ($GUM_SPIN_TIMEOUT)
+
+Style Flags
+  --spinner.foreground="212"    Foreground Color ($GUM_SPIN_SPINNER_FOREGROUND)
+  --title.foreground=""         Foreground Color ($GUM_SPIN_TITLE_FOREGROUND)
+```
+
 ## Testing
 
 You can test various `gum` commands from the shell prompt without writing a script.
