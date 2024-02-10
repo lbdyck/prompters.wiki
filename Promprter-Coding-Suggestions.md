@@ -88,7 +88,7 @@ export _TAG_REDIR_OUT=txt
 export _TAG_REDIR_ERR=txt
 ```
 
-The first part allows the installer of the package to change the default color used by `gum`.
+The first part allows the installer of the package to change the default color used by `gum`. Test the colors to be sure that they look good with your display as you may find that one of the colors looks great for part of the display but the other parts no so much.
 
 The exports are to define some of the `gum` environment variables and to set the terminal type to `xterm-256color` which I've found to be needed for the colors to work (I could be wrong and/or there may be a better terminal).
 
