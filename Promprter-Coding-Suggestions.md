@@ -220,12 +220,28 @@ There are various commands to display data to the user ranging from `less` to `m
 
 `gum pager` will display a file to the user.
 
+Sample use:
+
+```
+cat /etc/profile | gum pager
+```
+
 The available options are:
 
 ```
       --show-line-numbers    Show line numbers
       --soft-wrap            Soft wrap lines
       --timeout=0            Timeout until command exits ($GUM_PAGER_TIMEOUT)
+```
+
+## Testing
+
+You can test various `gum` commands from the shell prompt without writing a script.
+
+For example, this tests the `gum choose` command by setting a variable and then displaying (`echo`) that variable after the command.
+
+```
+SEL=$(gum choose a b d d --header "select one" --limit 2);echo '>'$SEL'<'
 ```
 
 ## Summary
