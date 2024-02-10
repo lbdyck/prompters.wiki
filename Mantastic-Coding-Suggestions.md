@@ -37,3 +37,38 @@ Every coding file needs a header to document the name of the file, function, syn
 # Copyright by name year                                         #
 #----------------------------------------------------------------#
 ```
+
+## Default Settings
+
+It can be helpful to document the defaults soon after the header - here is an example:
+
+```
+#----------------------------------------------------------------#
+# Define the color for the banner                                #
+#   5 - purple                                                   #
+#  12 - blue shade                                               #
+#  33 - darker blue                                              #
+#  46 - green                                                    #
+#  51 - turq shade                                               #
+#----------------------------------------------------------------#
+COLOR=51
+
+export GUM_INPUT_PROMPT_FOREGROUND="#$COLOR"
+export GUM_INPUT_PLACEHOLDER=". . ."
+export GUM_IMPORT_PROMPT="* "
+export TERM=xterm-256color
+
+#----------------------------------------------------------------#
+# Define the TAG REDIR for our needs                             #
+#----------------------------------------------------------------#
+export _TAG_REDIR_IN=txt
+export _TAG_REDIR_OUT=txt
+export _TAG_REDIR_ERR=txt
+```
+
+The first part allows the installer of the package to change the default color used by `gum`.
+
+The exports are to define some of the `gum` environment variables and to set the terminal type to `xterm-256color` which I've found to be needed for the colors to work (I could be wrong and/or there may be a better terminal).
+
+The last part is something that was discovered when working with some shell commands as a requirement. They may not be required for all projects but it can't hurt (that I've found so far).
+
