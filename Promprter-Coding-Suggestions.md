@@ -60,11 +60,16 @@ It can be helpful to document the defaults soon after the header - here is an ex
 ```
 #----------------------------------------------------------------#
 # Define the color for the banner                                #
-#   5 - purple                                                   #
-#  12 - blue shade                                               #
-#  33 - darker blue                                              #
-#  46 - green                                                    #
-#  51 - turq shade                                               #
+#   5  - purple                                                  #
+#   9  - red                                                     #
+#  12  - light blue                                              #
+#  33  - darker blue                                             #
+#  46  - green                                                   #
+#  51  - turq shade                                              #
+#  86  - aqua                                                    #
+#  201 - hot pink                                                #
+#  202 - orange                                                  #
+#  214 - orange                                                  #
 #----------------------------------------------------------------#
 COLOR=51
 
