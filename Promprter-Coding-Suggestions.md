@@ -40,19 +40,7 @@ Every coding file needs a header to document the name of the file, function, syn
 #    2024/02/08 LBD - 0.25 Change to use -d to display man now   #
 #                          Allow mantastic ? for help            #
 #    2024/02/08 LBD - 0.24 Bug fix for passed arguments          #
-#    2024/02/08 LBD - 0.23 Improve help for and and or           #
-#    2024/02/08 LBD - 0.22 Check for no option on call           #
-#                          Fixup test if no filter provided      #
-#    2024/02/07 LBD - 0.21 Check for no filter                   #
-#    2024/02/03 LBD - 0.20 Add -h and -help                      #
-#    2024/02/03 LBD - 0.10 Add option for direct to man          #
-#    2024/02/02 LBD - 0.08 Add exports for _TAG                  #
-#    2024/01/29 LBD - 0.07 Simplify color change for banner      #
-#    2024/01/29 LBD - 0.06 Fix tail on man -k results            #
-#    2024/01/28 LBD - 0.05 Fix prompt color                      #
-#    2024/01/27 LBD - 0.04 Cleanup color and usage               #
-#    2024/01/22 LBD - 0.03 add comment about more                #
-#    2024/01/22 LBD - 0.02 add comments and generalize pager     #
+                        . . . 
 #    2024/01/08 LBD - 0.00 creation                              #
 #                                                                #
 #----------------------------------------------------------------#
