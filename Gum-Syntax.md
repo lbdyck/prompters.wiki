@@ -1,6 +1,6 @@
 # Getting Started
 
-To learn the `gum` syntax just enter the `gum -h` command:
+To learn the `gum` syntax just enter the `gum -h` command (from which this was copied):
 
 ```
 Usage: gum <command>
