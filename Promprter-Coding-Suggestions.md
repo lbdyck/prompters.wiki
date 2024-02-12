@@ -8,7 +8,7 @@ The only other requirement is the creativity of the developer.
 
 To start with this assumes you are semi-familiar with shell script coding.
 
-When being prompted using `gum` if the user uses the `escape` key the `gum` command will return with a return code `$RC` of `130`.
+When being prompted using `gum` if the user uses the `escape` key the `gum` command will return with a return code `$?` of `130`.
 
 These are suggested, or sample, routines for use in a *prompter*. Some of these examples are copied from the `mantastic` code:
 
