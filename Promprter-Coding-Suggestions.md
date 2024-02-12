@@ -181,12 +181,16 @@ Selection
 
 Sometimes the user is allowed to select more than one option. This is done by adding either `--nolimit` or `--limit #` to the `gum choose` command.
 
+If you anticipate more than 10 selection options then add `--height=##` (where ## is from 1 to 99).
+
 `--nolimit` will allow the user to select one or more of the available options
 `--limit #` where `#` is any number, will allow the user to select from 1 to the limit number of options
 
 If the user just presses the `enter` key without selecting an option, which is done by moving the cursor using the arrow keys and then pressing the space bar, then the $SEL will be blank.
 
-Each selection is separated by a blank.
+Each selection is separated by a new line so use something like this to change the new line to a blank:
+
+`SELECTED=$(echo "$SELECTED" | tr '\n' ' ')`
 
 ## Prompting for text input
 
