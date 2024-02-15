@@ -142,6 +142,23 @@ Style Flags
   --file-size.foreground="240"    Foreground Color
                                   ($GUM_FILE_FILE_SIZE_FOREGROUND)
 ```
+### Notes:
+
+1. Use Escape or `q` to exit the selection list
+2. Use left arrow to move up the directory tree
+3. Use right arrow to move into a subdirectory
+4. Use the Enter key to enter a subdirectory or select a file
+5. There is **NO** header for this so suggest using `echo` or `gum style` for a prompt 
+
+Sample prompt: 
+
+```
+gum style \
+   --foreground $COLOR --border-foreground 51 \
+   'Navigate left: go up dir, right select dir, enter select file or q to exit.' \
+   'Scroll using up/down arrows.'
+```
+
 
 ## gum filter - Filter items from a list
 
